@@ -6,6 +6,10 @@ public class Payroll
 
     public Payroll(double hours, decimal rate, decimal taxRate)
     {
+        if (hours < 0 || rate < 0 || taxRate < 0)
+        {
+            throw new ArgumentException("Hours, rate, and tax rate must be non-negative.");
+        }
         this.hours = hours;
         this.rate = rate;
         this.taxRate = taxRate;
@@ -18,10 +22,13 @@ public class Payroll
         return rate * (1 - taxRate) * hours;
     }
 
-    private void ChangeTaxRate()
+    private void ChangeTaxRate(decimal newTaxRate)
     {
-        return;
-
+        if (newTaxRate < 0)
+        {
+            throw new ArgumentException("Tax rate must be non-negative.");
+        }
+        this.taxRate = newTaxRate;
     }
 
 }
