@@ -1,3 +1,5 @@
+namespace PayrollCalculator;
+
 public class Payroll
 {
     private double hours { get; set; }
@@ -18,8 +20,7 @@ public class Payroll
 
     public double CalculateNetPay()
     {
-
-        return rate * (1 - taxRate) * hours;
+        return (double)rate * (1 - (double)taxRate) * hours;
     }
 
     private void ChangeTaxRate(decimal newTaxRate)
