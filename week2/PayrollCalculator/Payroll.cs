@@ -1,4 +1,3 @@
-namespace PayrollCalculator;
 
 public class Payroll
 {

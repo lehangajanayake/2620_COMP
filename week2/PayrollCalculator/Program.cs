@@ -1,6 +1,5 @@
 ﻿
 using System.Diagnostics;
-namespace PayrollCalculator;
 
 public class Program
 {
